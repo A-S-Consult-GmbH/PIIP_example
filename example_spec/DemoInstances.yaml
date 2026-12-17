@@ -7,7 +7,13 @@
             Uri: https://example.org/piip-example/Demo/1
             Prefix: demo
     Entities:
+        - Id: 2bd42d6e-c28f-4bb7-a422-b5c98d5be23c
+          Archetypes: [ demo:DemoArchetype ]
+          Components:
+            demo:DemoMarkerComponent: {}
+            demo:DemoDataComponent: { data: { data1: 1.0, data2: "unnamed" } }
         - Id: d09788f0-de12-4734-bdf6-f81fef8b15ce
+          Archetypes: [ demo:DemoArchetype, NamedArchetype ]
           Components:
             NameComponent: { name: "Demo entity" }
             demo:DemoMarkerComponent: {}

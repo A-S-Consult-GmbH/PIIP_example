@@ -7,7 +7,7 @@
         Uri: https://example.org/piip-example/DemoSystems/1
         Organization: Example
         OrganizationUri: https://example.org/
-        Version: 1.0.0
+        Version: 1.1.0
         Creators: [ Example Author ]
     LinkedOntologies:
         - Core:
@@ -23,6 +23,10 @@
                     Name: label
                     Type: String
                     Doc: Human-readable name of the demo entity.
+    Archetypes:
+        - LabelledDemoArchetype:
+            Doc: Demo entity with a name, the input view of ReadLabel.
+            Includes: [ demo:DemoArchetype, NamedArchetype ]
     Systems:
         - DemoLabelSystem:
             Doc: Reads the display name of a Demo entity.
@@ -32,7 +36,7 @@
                     Input:
                         - Member:
                             Name: entity
-                            Type: Link<demo:DemoArchetype>
+                            Type: Link<LabelledDemoArchetype>
                             Doc: Demo entity to read.
                     Output:
                         - DemoLabelResult result

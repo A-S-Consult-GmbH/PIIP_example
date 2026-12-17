@@ -7,7 +7,7 @@
         Uri: https://example.org/piip-example/Demo/1
         Organization: Example
         OrganizationUri: https://example.org/
-        Version: 1.0.0
+        Version: 1.1.0
         Creators: [ Example Author ]
     LinkedOntologies:
         - Core:
@@ -26,6 +26,5 @@
                 - ExampleData data
     Archetypes:
         - DemoArchetype:
-            Doc: Named example entity.
-            Includes: [ NamedArchetype ]
+            Doc: Example entity with data.
             Components: [ DemoMarkerComponent, DemoDataComponent ]

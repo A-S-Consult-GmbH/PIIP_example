@@ -21,7 +21,7 @@ pip install piip
 python -m piip config show
 ```
 
-Until PyPI: `pip install git+https://github.com/A-S-Consult-GmbH/PIIP_tooling.git@v0.1.3`.
+Until PyPI: `pip install git+https://github.com/A-S-Consult-GmbH/PIIP_tooling.git@v0.1.4`.
 Editable sibling clone: `pip install -e ../PIIP_tooling` (path relative to the consumer project).
 The installed version must satisfy `requires.piip` in `piip_config.yaml`.
 
@@ -57,7 +57,7 @@ Fix from cheap to expensive. Later levels are meaningless on broken syntax.
 - L2: structural grammar, unknown keys are typos. Components allow only `Doc` and `Members`.
 - L3: cross-file semantics over the transitive `LinkedOntologies` graph: naming (`*Component`, `*Archetype`), unique names, URI/version match, prefix rules, reference resolution including `Optional<>`, `Set<>`, `List<>`, `Link<>`, `Data<>`.
 
-InstanceSet documents share L1/L2 and add L3 checks (UUID identity, member resolution, required members, typed values).
+InstanceSet documents share L1/L2 and add L3 checks (UUID identity, member resolution, required members, typed values, declared `Archetypes` exist and are fulfilled).
 
 Success ends with `ALL CHECKS PASSED`. Quote exact error lines when reporting. Fix the YAML to satisfy the contract, never suggest renaming checks.
 
