@@ -1,13 +1,13 @@
 ﻿- Ontology:
     Name: DemoSystems
     Doc: >-
-      Example system contract over Demo entities. The implementation lives in
+      Example system contracts over Demo entities. The implementations live in
       the consumer runtime, not in this YAML.
     Meta:
         Uri: https://example.org/piip-example/DemoSystems/1
         Organization: Example
         OrganizationUri: https://example.org/
-        Version: 1.1.0
+        Version: 1.2.0
         Creators: [ Example Author ]
     LinkedOntologies:
         - Core:
@@ -15,28 +15,83 @@
         - Demo:
             Uri: https://example.org/piip-example/Demo/1
             Prefix: demo
+        - Validation:
+            Uri: https://w3id.org/piip/Validation/1
+            Prefix: val
+        - World:
+            Uri: https://w3id.org/piip/World/1
+            Prefix: world
     ValueTypes:
         - DemoLabelResult:
             Doc: Result of ReadLabel.
             Members:
-                - Member:
-                    Name: label
-                    Type: String
-                    Doc: Human-readable name of the demo entity.
+                - String label
+    Components:
+        - DemoCheckComponent:
+            Doc: >-
+              Result of DemoCheckSystem.CheckDemo for the Entity that carries it. Presence means
+              "checked by this suite", not "passed".
+            Members:
+                - val:CheckResult result
     Archetypes:
         - LabelledDemoArchetype:
             Doc: Demo entity with a name, the input view of ReadLabel.
             Includes: [ demo:DemoArchetype, NamedArchetype ]
+        - CheckedDemoArchetype:
+            Doc: A demo entity that carries the result of the demo check suite.
+            Includes: [ demo:DemoArchetype ]
+            Components: [ DemoCheckComponent ]
     Systems:
         - DemoLabelSystem:
             Doc: Reads the display name of a Demo entity.
             Operations:
+                - Create:
+                    Doc: A label reader on the given world.
+                    Static: true
+                    In:
+                        - Handle<world:WorldSystem> world
+                    Out:
+                        - Handle<DemoLabelSystem> handle
                 - ReadLabel:
                     Doc: Return the name of the given demo entity.
-                    Input:
-                        - Member:
-                            Name: entity
-                            Type: Link<LabelledDemoArchetype>
-                            Doc: Demo entity to read.
-                    Output:
+                    In:
+                        - Link<LabelledDemoArchetype> entity
+                    Out:
                         - DemoLabelResult result
+                    Errors: [ world:EntityNotFound, world:NotFulfilled ]
+        - DemoCheckSystem:
+            Doc: >-
+              Check suite for demo entities. Rules: D1 data1 is not negative (ERROR),
+              D2 data2 is not empty (WARNING).
+            Operations:
+                - Create:
+                    Doc: A check suite on the given world. Entities are read from it and results are stored in it.
+                    Static: true
+                    In:
+                        - Handle<world:WorldSystem> world
+                    Out:
+                        - Handle<DemoCheckSystem> handle
+                - CheckDemo:
+                    Doc: >-
+                      Check the entity and store the result on it in the world. A result that is
+                      still valid for the stored data is returned as it is; a stale one is replaced.
+                    In:
+                        - Link<demo:DemoArchetype> entity
+                    Out:
+                        - val:CheckResult result
+                    Errors: [ world:EntityNotFound, world:NotFulfilled ]
+        - DemoCatalogSystem:
+            Doc: Typed lists of demo entities, as a user interface needs them.
+            Operations:
+                - Create:
+                    Doc: A catalog of the given world.
+                    Static: true
+                    In:
+                        - Handle<world:WorldSystem> world
+                    Out:
+                        - Handle<DemoCatalogSystem> handle
+                - ListChecked:
+                    Doc: Return every checked demo entity the world holds.
+                    In: []
+                    Out:
+                        - List<Data<CheckedDemoArchetype>> entities

@@ -4,6 +4,24 @@ Forkable consumer of the public PIIP specification. Intended as a GitHub templat
 
 Public ontologies are resolved by URI (`LinkedOntologies` → `https://w3id.org/piip/…`). Own YAML lives under `example_spec/` with URIs under `https://example.org/…`.
 
+## What the example shows
+
+| File | Document | Defines |
+|---|---|---|
+| `Demo.yaml` | Ontology (domain) | The test object: `DemoArchetype` with a marker and a data Component |
+| `DemoSystems.yaml` | Ontology (system) | `DemoLabelSystem`, `DemoCheckSystem` and `DemoCatalogSystem` |
+| `DemoInstances.yaml` | InstanceSet | Two test objects with declared Archetypes; only the second has a name |
+
+- Each system has a constructor: `Create` is `Static: true`, takes the `Handle` of the world it works on
+  (`Handle<world:WorldSystem>`, the public contract `https://w3id.org/piip/World/1`) and returns the `Handle` of the
+  new instance. The example defines no storage of its own.
+- Operations declare `In`, `Out` and the `Errors` they can raise; `EntityNotFound` and `NotFulfilled` come from
+  the World contract.
+- `ReadLabel` takes a `LabelledDemoArchetype` (Demo + Named), an input view of the system ontology.
+- `DemoCheckSystem.CheckDemo` returns a `val:CheckResult` and stores it on the entity as `DemoCheckComponent`.
+
+The contracts have no implementation in this repository.
+
 ## Quick start
 
 ```text
@@ -16,7 +34,7 @@ python run.py
 Until PyPI, `pip install -e .` uses the git tag pin, or install a sibling clone:
 
 ```text
-pip install git+https://github.com/A-S-Consult-GmbH/PIIP_tooling.git@v0.1.4
+pip install git+https://github.com/A-S-Consult-GmbH/PIIP_tooling.git@v0.2.0
 python -m piip validate --config piip_config.yaml
 python -m piip docs --config piip_config.yaml
 python -m piip generate --config piip_config.yaml
